@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- WinExe: no console window ever appears, not even for the resident loop at sign-in. -->
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+		<PublishAot>true</PublishAot>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<IlcFoldIdenticalMethodBodies>true</IlcFoldIdenticalMethodBodies>
+		<DebuggerSupport>false</DebuggerSupport>
+		<EventSourceSupport>false</EventSourceSupport>
+		<MetricsSupport>false</MetricsSupport>
+		<HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+		<UseSystemResourceKeys>true</UseSystemResourceKeys>
+		<!-- A resident process that allocates almost nothing needs no background GC thread. -->
+		<ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<!-- Tests\ holds PowerShell scripts and a C# file they compile at run time; .work\ is scratch.
+		     Neither is part of the app. -->
+		<DefaultItemExcludes>$(DefaultItemExcludes);Tests\**;.work\**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<Product>SuspendSweeper</Product>
+		<Description>Ends processes that were left suspended forever because their parent died while creating them</Description>
+		<Authors>SixFive7</Authors>
+		<Company>SixFive7</Company>
+		<Copyright>Copyright (c) SixFive7 contributors</Copyright>
+		<Version>1.0.0</Version>
+	</PropertyGroup>
+
+</Project>
