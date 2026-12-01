@@ -46,9 +46,11 @@ internal static class Resident
         if (!TryAcquire(mutex, TimeSpan.Zero)) return 0; // another instance is running
         try
         {
-            // Stay out of the way: the lowest priority class, then background mode (low I/O and memory priority).
-            Native.SetPriorityClass(Native.CurrentProcess, Native.IDLE_PRIORITY_CLASS);
+            // Stay out of the way: background mode (very low I/O and low memory priority), then the lowest priority
+            // class. The order matters: entering background mode sets the priority class back to normal, while setting
+            // the idle class afterwards keeps the background I/O priority.
             Native.SetPriorityClass(Native.CurrentProcess, Native.PROCESS_MODE_BACKGROUND_BEGIN);
+            Native.SetPriorityClass(Native.CurrentProcess, Native.IDLE_PRIORITY_CLASS);
             // Hold no folder open, whatever folder it was started in.
             Environment.CurrentDirectory = Environment.SystemDirectory;
 
