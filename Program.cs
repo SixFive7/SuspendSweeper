@@ -99,6 +99,8 @@ internal static class Commands
     private static string StartupCopy =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Startup), "SuspendSweeper.exe");
 
+    private const int StartTimeoutMs = 60_000; // how long install waits for the started copy to take the mutex
+
     public static int Sweep(ReadOnlySpan<string> args)
     {
         bool dryRun = false;
@@ -147,7 +149,8 @@ internal static class Commands
         Console.WriteLine("started it through explorer.exe");
 
         // The running instance holds the mutex; nothing else does once StopResident has closed its handle.
-        for (int waited = 0; waited < 10_000; waited += 250)
+        // Explorer can be slow to start it: in one test it took 10 s.
+        for (int waited = 0; waited < StartTimeoutMs; waited += 250)
         {
             if (Mutex.TryOpenExisting(Resident.MutexName, out Mutex? running))
             {
@@ -158,7 +161,7 @@ internal static class Commands
             }
             Thread.Sleep(250);
         }
-        Console.WriteLine("error: it did not start within 10 s");
+        Console.WriteLine($"error: it did not start within {StartTimeoutMs / 1000} s");
         return 1;
     }
 
