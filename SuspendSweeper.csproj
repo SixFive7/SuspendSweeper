@@ -33,4 +33,10 @@
 		<Version>1.0.0</Version>
 	</PropertyGroup>
 
+	<ItemGroup>
+		<!-- The linker writes the pdb's full path, and with it the build folder, into the exe. Keep only the
+		     file name, so that a published exe names no folder of the machine that built it. -->
+		<LinkerArg Include="/PDBALTPATH:%25_PDB%25" />
+	</ItemGroup>
+
 </Project>
